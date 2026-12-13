@@ -52,7 +52,26 @@ void dsp_chain_process(dsp_chain_t *c, float *buf, int n)
         t++;
     }
     atomic_store_explicit(&c->q_tail, t, memory_order_release);
-    for (int i = 0; i < c->count; i++) c->mods[i]->process(c->state[i], buf, n);
+    if (!c->cycle_fn) {
+        for (int i = 0; i < c->count; i++) c->mods[i]->process(c->state[i], buf, n);
+        return;
+    }
+    for (int i = 0; i < c->count; i++) {
+        uint32_t t0 = c->cycle_fn();
+        c->mods[i]->process(c->state[i], buf, n);
+        uint32_t d = c->cycle_fn() - t0;
+        c->cycles[i] += d;
+        if (d > c->cycles_max[i]) c->cycles_max[i] = d;
+    }
+}
+
+void dsp_chain_take_cycles(dsp_chain_t *c, uint32_t *sum, uint32_t *max)
+{
+    for (int i = 0; i < c->count; i++) {
+        if (sum) sum[i] = c->cycles[i];
+        if (max) max[i] = c->cycles_max[i];
+        c->cycles[i] = 0; c->cycles_max[i] = 0;
+    }
 }
 
 int dsp_chain_latency(const dsp_chain_t *c)

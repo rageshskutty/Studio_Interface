@@ -23,6 +23,10 @@ typedef struct dsp_chain {
     dsp_param_msg_t q[DSP_CHAIN_QUEUE];
     _Atomic uint32_t q_head, q_tail;   /* head: producer, tail: consumer */
     uint32_t dropped;                  /* queue-full count (producer side) */
+    /* optional profiling (T17): if cycle_fn is set, cycles per module accumulate here */
+    uint32_t (*cycle_fn)(void);
+    uint32_t cycles[DSP_CHAIN_MAX_MODS];
+    uint32_t cycles_max[DSP_CHAIN_MAX_MODS];
 } dsp_chain_t;
 
 /* Returns 0, DSP_EINVAL, or DSP_ENOMEM if the arena is too small. */
@@ -35,6 +39,8 @@ int  dsp_chain_latency(const dsp_chain_t *c);
 void dsp_chain_reset(dsp_chain_t *c);
 /* Direct access to a module's state, e.g. for metering. */
 void *dsp_chain_state(dsp_chain_t *c, int module_index);
+/* Read and clear the per-module cycle counters. */
+void dsp_chain_take_cycles(dsp_chain_t *c, uint32_t *sum, uint32_t *max);
 
 #ifdef __cplusplus
 }

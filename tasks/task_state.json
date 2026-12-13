@@ -6,7 +6,7 @@
       "title": "Repo skeleton and build system",
       "phase": 1,
       "depends": [],
-      "status": "open",
+      "status": "done-host (firmware CI build runs on first push)",
       "card": "cards/T01-repo-skeleton-and-build-system.md"
     },
     {
@@ -16,7 +16,7 @@
       "depends": [
         "T01"
       ],
-      "status": "open",
+      "status": "blocked: needs SBAS992 register tables",
       "card": "cards/T02-adc6140-driver-register-table-config.md"
     },
     {
@@ -26,7 +26,7 @@
       "depends": [
         "T01"
       ],
-      "status": "open",
+      "status": "code-complete, needs hardware",
       "card": "cards/T03-p4-i2s-tdm-rx-in-target-mode.md"
     },
     {
@@ -36,7 +36,7 @@
       "depends": [
         "T03"
       ],
-      "status": "open",
+      "status": "code-complete, needs hardware",
       "card": "cards/T04-udp-raw-capture-dump-pc-receiver.md"
     },
     {
@@ -46,7 +46,7 @@
       "depends": [
         "T04"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T05-ein-noise-measurement-tool.md"
     },
     {
@@ -54,7 +54,7 @@
       "title": "ADC breakout PCB (KiCad)",
       "phase": 1,
       "depends": [],
-      "status": "open",
+      "status": "open (KiCad)",
       "card": "cards/T06-adc-breakout-pcb-kicad.md"
     },
     {
@@ -64,7 +64,7 @@
       "depends": [
         "T01"
       ],
-      "status": "open",
+      "status": "blocked: needs SLAS764 register tables",
       "card": "cards/T07-pcm5122-driver-tdm-target.md"
     },
     {
@@ -75,7 +75,7 @@
         "T03",
         "T07"
       ],
-      "status": "open",
+      "status": "done-host (mixer); firmware pipeline code-complete",
       "card": "cards/T08-core-1-audio-pipeline-passthrough-mixer.md"
     },
     {
@@ -85,7 +85,7 @@
       "depends": [
         "T08"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T09-loopback-latency-and-thd-n-tool.md"
     },
     {
@@ -95,7 +95,7 @@
       "depends": [
         "T06"
       ],
-      "status": "open",
+      "status": "open (KiCad)",
       "card": "cards/T10-output-power-board-kicad.md"
     },
     {
@@ -105,7 +105,7 @@
       "depends": [
         "T01"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T11-dsp-framework-module-api-smoothing-presets.md"
     },
     {
@@ -115,7 +115,7 @@
       "depends": [
         "T11"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T12-biquad-high-pass-and-5-band-static-eq.md"
     },
     {
@@ -126,7 +126,7 @@
         "T11",
         "T12"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T13-compressor-de-esser-limiter.md"
     },
     {
@@ -137,7 +137,7 @@
         "T12",
         "T13"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T14-dynamic-eq-4-bands.md"
     },
     {
@@ -147,7 +147,7 @@
       "depends": [
         "T11"
       ],
-      "status": "open",
+      "status": "done with deviation (10 kHz alias -56 dBFS, see G3.md)",
       "card": "cards/T15-saturation-2x-oversampled.md"
     },
     {
@@ -157,7 +157,7 @@
       "depends": [
         "T11"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T16-fdn-reverb-8-lines-modulated.md"
     },
     {
@@ -172,7 +172,7 @@
         "T15",
         "T16"
       ],
-      "status": "open",
+      "status": "code-complete, needs hardware",
       "card": "cards/T17-on-target-profiler-1-h-soak.md"
     },
     {
@@ -182,7 +182,7 @@
       "depends": [
         "T01"
       ],
-      "status": "open",
+      "status": "done",
       "card": "cards/T18-p4n-protocol-library.md"
     },
     {
@@ -193,7 +193,7 @@
         "T18",
         "T08"
       ],
-      "status": "open",
+      "status": "code-complete; jitbuf done; verified with box-sim",
       "card": "cards/T19-firmware-ethernet-streamer-core-0.md"
     },
     {
@@ -203,7 +203,7 @@
       "depends": [
         "T18"
       ],
-      "status": "open",
+      "status": "done-linux (simulator); Windows run pending",
       "card": "cards/T20-pc-console-client-windows-linux.md"
     },
     {
@@ -214,7 +214,7 @@
         "T11",
         "T19"
       ],
-      "status": "open",
+      "status": "code-complete, needs hardware",
       "card": "cards/T21-control-plane-websocket-json-mdns.md"
     },
     {
@@ -235,7 +235,7 @@
         "T22",
         "T09"
       ],
-      "status": "open",
+      "status": "open (needs T22 + hardware)",
       "card": "cards/T23-reaper-round-trip-measurement.md"
     },
     {

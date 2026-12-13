@@ -86,7 +86,7 @@ One UDP packet per DSP block (32 frames, 0.67 ms) each way over a direct cable. 
 
 ## 6. DSP engine and VST3 plugin
 
-Core 0: Ethernet, lwIP, control, meters. Core 1: audio DSP only, 32-sample blocks (0.67 ms) from I2S DMA. Budget on core 1: 8,333 cycles per sample at 48 kHz.
+Core 0: Ethernet, lwIP, control, meters. Core 1: audio DSP only, 32-sample blocks (0.67 ms) from I2S DMA. Budget on core 1: 7,500 cycles per sample at 48 kHz (ESP-IDF 5.3 runs the P4 at 360 MHz, not 400).
 
 | Order | Module | Replaces in Reaper | Cycles/sample (estimate) |
 | --- | --- | --- | --- |
