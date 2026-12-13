@@ -1,0 +1,24 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S host -B build/host -DCMAKE_BUILD_TYPE=Release && cmake --build build/host -j && ctest --test-dir build/host --output-on-failure
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r tools/requirements.txt && python -I tools/test_tools.py
+  pc-client:
+    runs-on: ${{ matrix.os }}
+    strategy: { matrix: { os: [ubuntu-latest, windows-latest] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S pc/p4n-client -B build/pc && cmake --build build/pc --config Release
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.3.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: . $IDF_PATH/export.sh && idf.py -C firmware set-target esp32p4 && idf.py -C firmware build
+        shell: bash

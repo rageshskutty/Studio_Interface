@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rageshskutty/Studio_Interface/schema/preset.schema.json",
+  "title": "P4-Net vocal chain preset",
+  "description": "One preset = an ordered list of modules with numeric parameter IDs from lib/dsp/modules.h. IDs are stable: never renumbered, only appended.",
+  "type": "object",
+  "required": ["version", "name", "chain"],
+  "properties": {
+    "version": { "const": 1 },
+    "name": { "type": "string", "maxLength": 32 },
+    "chain": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["module", "params"],
+        "properties": {
+          "module": { "enum": ["hpf", "eq", "comp", "deess", "limit", "dyneq", "sat", "fdn", "gain"] },
+          "bypass": { "type": "boolean", "default": false },
+          "params": {
+            "type": "object",
+            "description": "Keys are parameter IDs as decimal strings, values are floats in the module's units.",
+            "patternProperties": { "^[0-9]{1,3}$": { "type": "number" } },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [{
+    "version": 1, "name": "vocal-1",
+    "chain": [
+      { "module": "hpf", "params": { "0": 90, "1": 0.707 } },
+      { "module": "comp", "params": { "0": -18, "1": 3, "2": 6, "3": 10, "4": 120, "5": 3, "6": 1 } },
+      { "module": "sat", "params": { "0": 6, "1": 0.2, "2": 0.4, "3": 12000, "4": -2 } },
+      { "module": "eq", "params": { "11": 2.0, "15": 1.5 } },
+      { "module": "deess", "params": { "0": 6500, "2": -30 } }
+    ]
+  }]
+}
