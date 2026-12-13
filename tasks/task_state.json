@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Repo skeleton and build system",
+      "phase": 1,
+      "depends": [],
+      "status": "open",
+      "card": "cards/T01-repo-skeleton-and-build-system.md"
+    },
+    {
+      "id": "T02",
+      "title": "ADC6140 driver (register table + config)",
+      "phase": 1,
+      "depends": [
+        "T01"
+      ],
+      "status": "open",
+      "card": "cards/T02-adc6140-driver-register-table-config.md"
+    },
+    {
+      "id": "T03",
+      "title": "P4 I2S TDM RX in target mode",
+      "phase": 1,
+      "depends": [
+        "T01"
+      ],
+      "status": "open",
+      "card": "cards/T03-p4-i2s-tdm-rx-in-target-mode.md"
+    },
+    {
+      "id": "T04",
+      "title": "UDP raw capture dump + PC receiver",
+      "phase": 1,
+      "depends": [
+        "T03"
+      ],
+      "status": "open",
+      "card": "cards/T04-udp-raw-capture-dump-pc-receiver.md"
+    },
+    {
+      "id": "T05",
+      "title": "EIN / noise measurement tool",
+      "phase": 1,
+      "depends": [
+        "T04"
+      ],
+      "status": "open",
+      "card": "cards/T05-ein-noise-measurement-tool.md"
+    },
+    {
+      "id": "T06",
+      "title": "ADC breakout PCB (KiCad)",
+      "phase": 1,
+      "depends": [],
+      "status": "open",
+      "card": "cards/T06-adc-breakout-pcb-kicad.md"
+    },
+    {
+      "id": "T07",
+      "title": "PCM5122 driver (TDM target)",
+      "phase": 2,
+      "depends": [
+        "T01"
+      ],
+      "status": "open",
+      "card": "cards/T07-pcm5122-driver-tdm-target.md"
+    },
+    {
+      "id": "T08",
+      "title": "Core-1 audio pipeline: passthrough + mixer",
+      "phase": 2,
+      "depends": [
+        "T03",
+        "T07"
+      ],
+      "status": "open",
+      "card": "cards/T08-core-1-audio-pipeline-passthrough-mixer.md"
+    },
+    {
+      "id": "T09",
+      "title": "Loopback latency and THD+N tool",
+      "phase": 2,
+      "depends": [
+        "T08"
+      ],
+      "status": "open",
+      "card": "cards/T09-loopback-latency-and-thd-n-tool.md"
+    },
+    {
+      "id": "T10",
+      "title": "Output + power board (KiCad)",
+      "phase": 2,
+      "depends": [
+        "T06"
+      ],
+      "status": "open",
+      "card": "cards/T10-output-power-board-kicad.md"
+    },
+    {
+      "id": "T11",
+      "title": "DSP framework: module API, smoothing, presets",
+      "phase": 3,
+      "depends": [
+        "T01"
+      ],
+      "status": "open",
+      "card": "cards/T11-dsp-framework-module-api-smoothing-presets.md"
+    },
+    {
+      "id": "T12",
+      "title": "Biquad, high-pass and 5-band static EQ",
+      "phase": 3,
+      "depends": [
+        "T11"
+      ],
+      "status": "open",
+      "card": "cards/T12-biquad-high-pass-and-5-band-static-eq.md"
+    },
+    {
+      "id": "T13",
+      "title": "Compressor, de-esser, limiter",
+      "phase": 3,
+      "depends": [
+        "T11",
+        "T12"
+      ],
+      "status": "open",
+      "card": "cards/T13-compressor-de-esser-limiter.md"
+    },
+    {
+      "id": "T14",
+      "title": "Dynamic EQ, 4 bands",
+      "phase": 3,
+      "depends": [
+        "T12",
+        "T13"
+      ],
+      "status": "open",
+      "card": "cards/T14-dynamic-eq-4-bands.md"
+    },
+    {
+      "id": "T15",
+      "title": "Saturation, 2x oversampled",
+      "phase": 3,
+      "depends": [
+        "T11"
+      ],
+      "status": "open",
+      "card": "cards/T15-saturation-2x-oversampled.md"
+    },
+    {
+      "id": "T16",
+      "title": "FDN reverb (8 lines, modulated)",
+      "phase": 3,
+      "depends": [
+        "T11"
+      ],
+      "status": "open",
+      "card": "cards/T16-fdn-reverb-8-lines-modulated.md"
+    },
+    {
+      "id": "T17",
+      "title": "On-target profiler + 1 h soak",
+      "phase": 3,
+      "depends": [
+        "T08",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "status": "open",
+      "card": "cards/T17-on-target-profiler-1-h-soak.md"
+    },
+    {
+      "id": "T18",
+      "title": "P4N protocol library",
+      "phase": 4,
+      "depends": [
+        "T01"
+      ],
+      "status": "open",
+      "card": "cards/T18-p4n-protocol-library.md"
+    },
+    {
+      "id": "T19",
+      "title": "Firmware Ethernet streamer (core 0)",
+      "phase": 4,
+      "depends": [
+        "T18",
+        "T08"
+      ],
+      "status": "open",
+      "card": "cards/T19-firmware-ethernet-streamer-core-0.md"
+    },
+    {
+      "id": "T20",
+      "title": "PC console client (Windows/Linux)",
+      "phase": 4,
+      "depends": [
+        "T18"
+      ],
+      "status": "open",
+      "card": "cards/T20-pc-console-client-windows-linux.md"
+    },
+    {
+      "id": "T21",
+      "title": "Control plane: WebSocket JSON + mDNS",
+      "phase": 4,
+      "depends": [
+        "T11",
+        "T19"
+      ],
+      "status": "open",
+      "card": "cards/T21-control-plane-websocket-json-mdns.md"
+    },
+    {
+      "id": "T22",
+      "title": "Windows ASIO driver",
+      "phase": 5,
+      "depends": [
+        "T20"
+      ],
+      "status": "open",
+      "card": "cards/T22-windows-asio-driver.md"
+    },
+    {
+      "id": "T23",
+      "title": "Reaper round-trip measurement",
+      "phase": 5,
+      "depends": [
+        "T22",
+        "T09"
+      ],
+      "status": "open",
+      "card": "cards/T23-reaper-round-trip-measurement.md"
+    },
+    {
+      "id": "T24",
+      "title": "JUCE VST3 plugin, native mode",
+      "phase": 6,
+      "depends": [
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "status": "open",
+      "card": "cards/T24-juce-vst3-plugin-native-mode.md"
+    },
+    {
+      "id": "T25",
+      "title": "VST3 box mode (parameter sync)",
+      "phase": 6,
+      "depends": [
+        "T21",
+        "T24"
+      ],
+      "status": "open",
+      "card": "cards/T25-vst3-box-mode-parameter-sync.md"
+    }
+  ]
+}
