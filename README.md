@@ -1,4 +1,4 @@
-# p4net-audio
+# Studio_Interface (P4-Net 2i2)
 
 A 2-in / 2-out audio interface in the class of a Scarlett 2i2. It uses an ESP32-P4, TLV320ADC6140 ADCs with built-in gain (no mic preamp in v1, preamp-ready), a PCM5122 DAC, and an Ethernet link to the PC. The vocal effects chain runs on the P4 for about 1.6 ms of wet monitoring.
 

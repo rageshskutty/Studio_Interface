@@ -6,7 +6,7 @@
 #   pwsh tools/create_issues.ps1       # or: -DryRun to only print what it would do
 #
 param(
-    [string]$Repo = "rageshskutty/p4net-audio",
+    [string]$Repo = "rageshskutty/Studio_Interface",
     [string]$Owner = "rageshskutty",
     [int]$ProjectNumber = 1,
     [switch]$DryRun
